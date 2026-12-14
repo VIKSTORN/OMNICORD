@@ -36,6 +36,11 @@ export const getCorePlugins = (): Record<string, CorePlugin> => ({
     "omnicord.message-tags": require("./omnicord/ports/message-tags").default,
     "omnicord.message-highlights": require("./omnicord/ports/message-highlights").default,
     "omnicord.dm-bubbles": require("./omnicord/ports/dm-bubbles").default,
+    "omnicord.send-later": require("./omnicord/send-later").default,
+    "omnicord.bookmarks": require("./omnicord/bookmarks").default,
+    "omnicord.send-guard": require("./omnicord/send-guard").default,
+    "omnicord.quiet-hours": require("./omnicord/quiet-hours").default,
+    "omnicord.activity-status": require("./omnicord/activity-status").default,
     "omnicord.quick-menu": require("./omnicord/quick-menu").default,
 });
 

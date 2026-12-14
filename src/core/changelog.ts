@@ -3,6 +3,16 @@ export interface ChangelogEntry { v: number; date: string; title: string; items:
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
+        v: 43, date: "2026-12-14", title: "Send Later, Bookmarks, Send Guard, Quiet Hours, Activity Status",
+        items: [
+            "New: Send Later: /later 30m text, /later 21:30 text, /later tomorrow 9:00 text. Cancel in Ω › Scheduled",
+            "New: Bookmarks: long-press › Bookmark, jump back from Ω › Bookmarks or its settings (search)",
+            "New: Send Guard: asks before sending @everyone/@here, tokens/passwords or long messages. Cancel copies the text back",
+            "New: Quiet Hours: auto Do Not Disturb on a schedule, your status comes back after",
+            "New: Activity Status: shows what you do on Discord (DMs, server, voice, browsing) without who or where",
+        ],
+    },
+    {
         v: 42, date: "2026-11-27", title: "Cleaner DM Bubbles",
         items: [
             "Change: DM Bubbles drops the status / device icons before the time (Clean time, on by default)",
