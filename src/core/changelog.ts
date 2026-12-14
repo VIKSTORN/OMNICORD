@@ -3,6 +3,13 @@ export interface ChangelogEntry { v: number; date: string; title: string; items:
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
+        v: 44, date: "2026-12-14", title: "Auto activity in Custom RPC",
+        items: [
+            "Change: Activity Status moved into Custom RPC › Auto activity: line 1 shows DMs / server / voice / browsing, never who or where",
+            "Change: works with your RPC name, pictures, buttons and timer",
+        ],
+    },
+    {
         v: 43, date: "2026-12-14", title: "Send Later, Bookmarks, Send Guard, Quiet Hours, Activity Status",
         items: [
             "New: Send Later: /later 30m text, /later 21:30 text, /later tomorrow 9:00 text. Cancel in Ω › Scheduled",
