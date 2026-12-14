@@ -16,6 +16,11 @@ Settings › Omnicord › Plugins (all on by default, each has its own settings 
 | Read All Messages | `/readall` or button in its settings, DMs optional |
 | Send Audio as Voice Note | Send any audio file as a voice message (real duration for .ogg/.opus) |
 | Save Voice Notes | Long-press a voice message › Save / Copy link |
+| Send Later | `/later 30m text`, `/later 21:30 text`, `/later tomorrow 9:00 text`; cancel in Ω › Scheduled |
+| Bookmarks | Long-press › Bookmark; jump back from Ω › Bookmarks or settings (search) |
+| Send Guard | Asks before sending @everyone/@here, tokens/passwords/keys, long messages; cancel copies text back |
+| Quiet Hours | Auto Do Not Disturb (or any status) on a schedule, previous status restored |
+| Activity Status | Rich Presence with what you do (DMs / server / voice / browsing), never who or where |
 
 Source: `src/core/plugins/omnicord/`.
 
