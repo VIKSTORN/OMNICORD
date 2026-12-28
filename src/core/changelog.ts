@@ -3,7 +3,7 @@ export interface ChangelogEntry { v: number; date: string; title: string; items:
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
-        v: 46, date: "2026-12-28", title: "Faster translator",
+        v: 47, date: "2026-12-28", title: "Faster translator",
         items: [
             "Change: Translate this chat does 6 messages at once, newest first, instead of one by one",
         ],

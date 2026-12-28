@@ -5,6 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# One release at a time, so an older build can't finish last and become "latest".
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
