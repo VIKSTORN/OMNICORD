@@ -3,6 +3,13 @@ export interface ChangelogEntry { v: number; date: string; title: string; items:
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
+        v: 45, date: "2026-12-28", title: "Translator fix",
+        items: [
+            "Fix: Translator works again: Google blocked the old access, switched to a working Google Translate one with a backup",
+            "Fix: long messages are no longer cut when translating",
+        ],
+    },
+    {
         v: 44, date: "2026-12-14", title: "Auto activity in Custom RPC",
         items: [
             "Change: Activity Status moved into Custom RPC › Auto activity: line 1 shows DMs / server / voice / browsing, never who or where",

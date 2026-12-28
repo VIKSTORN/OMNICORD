@@ -1,40 +1,29 @@
-// Google Translate (gtx endpoint, same one Vencord/Equicord Translate uses).
-async function gtx(text: string, target: string, source: string) {
-    const url = "https://translate.googleapis.com/translate_a/single?" + new URLSearchParams({
-        client: "gtx", sl: source, tl: target, dt: "t", dj: "1", source: "input", q: text,
-    });
-    const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
-    if (!res.ok) throw new Error(`Translate HTTP ${res.status}`);
-    const data = await res.json();
-    return {
-        src: (data.src ?? source) as string,
-        text: (data.sentences ?? []).map((s: any) => s.trans ?? "").join(""),
-    };
-}
+// Google Translate, no API key. The old "gtx" client gets blocked by Google (HTTP 429), "at" and
+// "dict-chrome-ex" (fallback) return the same JSON. POST, so long messages have no URL length limit.
+const CLIENTS = ["at", "dict-chrome-ex"];
 
-// Fallback endpoint (POST, no URL length limit) used when gtx fails or rate-limits.
-async function dict(text: string, target: string, source: string) {
-    const res = await fetch(`https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${source}&tl=${encodeURIComponent(target)}`, {
+async function google(client: string, text: string, target: string, source: string) {
+    const params = `client=${client}&dt=t&dj=1&sl=${encodeURIComponent(source)}&tl=${encodeURIComponent(target)}`;
+    const res = await fetch(`https://translate.googleapis.com/translate_a/single?${params}`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: "q=" + encodeURIComponent(text),
     });
-    if (!res.ok) throw new Error(`Translate HTTP ${res.status}`);
-    const d = await res.json();
-    const first = Array.isArray(d) ? d[0] : d?.sentences;
-    if (Array.isArray(first)) return { text: String(first[0] ?? ""), src: String(first[1] ?? source) };
-    if (typeof first === "string") return { text: first, src: source };
-    throw new Error("Translate: bad response");
+    if (!res.ok) throw new Error(`Google Translate HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data?.sentences)) throw new Error("Google Translate: bad response");
+    return {
+        src: String(data.src ?? source),
+        text: data.sentences.map((s: any) => s.trans ?? "").join("") as string,
+    };
 }
 
 export async function translate(text: string, target: string, source = "auto") {
-    try {
-        if (text.length < 1800) return await gtx(text, target, source);
-    } catch { /* fall through */ }
-    try { return await dict(text, target, source); } catch (e) {
-        await new Promise(r => setTimeout(r, 700));
-        return gtx(text.slice(0, 1800), target, source).catch(() => { throw e; });
+    let error: unknown;
+    for (const client of CLIENTS) {
+        try { return await google(client, text, target, source); } catch (e) { error = e; }
     }
+    throw error;
 }
 
 // Keep mentions, channels, custom emojis, links and code untouched.
