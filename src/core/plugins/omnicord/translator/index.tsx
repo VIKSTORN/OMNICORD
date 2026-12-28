@@ -72,9 +72,14 @@ async function translateChat(s: S) {
     if (!msgs.length) return showToast("Nothing to translate");
     showToast(`Translating ${msgs.length} messages…`);
     let done = 0;
-    for (const m of msgs) {
-        try { if (await translateOne(m, s)) done++; } catch (e) { logger.error(e); }
-    }
+    // Newest first, 6 at a time: one by one took a full round trip per message.
+    const queue = [...msgs];
+    const worker = async () => {
+        for (let m = queue.pop(); m; m = queue.pop()) {
+            try { if (await translateOne(m, s)) done++; } catch (e) { logger.error(e); }
+        }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
     showToast(done ? `Translated ${done} messages` : `Already in ${langName(s.target)}`, icon("check"));
 }
 
